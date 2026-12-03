@@ -219,7 +219,7 @@ main.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 
 <div class="modal" id="menuM"><div class="mbox">
   <h3>파일</h3>
-  <p class="hint" style="margin:0">버전 2026-11-30 14:35</p>
+  <p class="hint" style="margin:0">버전 2026-12-03 10:58</p>
   <p class="hint">작성 내용은 이 기기 브라우저에 자동 저장됩니다. 다른 기기로 옮기거나 백업하려면 작업파일(.json)로 저장하세요.</p>
   <button class="btn" id="mSave">작업파일 저장 (.json)</button>
   <div class="drop" style="min-height:48px;padding:8px;font-weight:500"><span>작업파일 불러오기 (.json)</span><input type="file" id="mLoad" accept=".json,application/json" aria-label="작업파일 불러오기"></div>
@@ -1312,7 +1312,11 @@ async function exifDate(file){
       if((m&0xFF00)!==0xFF00)break;o+=2+len}}catch(e){}return'';
 }
 const newPhoto=()=>{const d=D(),last=d.pho.at(-1);return{id:uid(),img:'',date:last?.date||today(),loc:d.req.part||last?.loc||'현장 내',t1:last?.t1||'',t2:last?.t2||''}};
-async function photoFrom(f){const p=newPhoto();p.img=await shrink(f);const ed=await exifDate(f);p.date=ed||(f.lastModified?new Date(f.lastModified-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10):p.date);return p}
+/* 사진은 원본 해상도 그대로 (방향만 바로잡아 고화질 저장). 공유 서버 한 장 한도(약 1.8MB)를 넘을 때만 화질을 조금씩 낮춤 */
+async function fullPhoto(f){const u=URL.createObjectURL(f);try{const im=await loadImg(u);let W=im.naturalWidth,H=im.naturalHeight;const cap=Math.min(1,4096/Math.max(W,H));
+  for(const [sc,q] of [[1,.95],[1,.92],[1,.88],[1,.84],[.85,.85],[.7,.85],[.55,.85]]){const s2=cap*sc,c=document.createElement('canvas');c.width=Math.round(W*s2);c.height=Math.round(H*s2);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const d=c.toDataURL('image/jpeg',q);if(d.length*.75<1.8e6)return d}return await shrink(f)}finally{URL.revokeObjectURL(u)}}
+async function photoFrom(f){const p=newPhoto();p.img=await fullPhoto(f);const ed=await exifDate(f);p.date=ed||(f.lastModified?new Date(f.lastModified-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10):p.date);return p}
 async function addPhotos(files){
   if(!files.length)return;busy(`사진 ${files.length}장 넣는 중…`);const jobs=[];
   try{for(const f of files){const p=await photoFrom(f);D().pho.push(p);jobs.push([p,f])}}catch(e){toast('읽을 수 없는 사진이 있습니다')}
@@ -1569,6 +1573,13 @@ $('#edDone').onclick=()=>{
 addEventListener('resize',()=>{if($('#ed').classList.contains('on'))edFit()});
 
 /* ---------- PDF ---------- */
+/* PDF용 원본 그림: 주소 → {data,fmt,w,h,alias} */
+const pdfSrcCache=new Map();
+async function pdfSrc(u){if(pdfSrcCache.has(u))return pdfSrcCache.get(u);
+  let data=u;if(!u.startsWith('data:')){const b=await (await fetch(u)).blob();data=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(b)})}
+  let fmt=/^data:image\/png/.test(data)?'PNG':/^data:image\/jpe?g/.test(data)?'JPEG':'';const im=await loadImg(data);
+  if(!fmt){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);data=c.toDataURL('image/jpeg',.95);fmt='JPEG'}
+  const o={data,fmt,w:im.naturalWidth,h:im.naturalHeight,alias:'im'+pdfSrcCache.size};pdfSrcCache.set(u,o);return o}
 const LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
 async function makePdf(){
   const keys=['req','chk','dwg','ros','pho'].filter(k=>D().inc[k]);if(!keys.length){toast('출력할 시트를 고르세요');return}
@@ -1583,10 +1594,16 @@ async function makePdf(){
     const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
     for(let i=0;i<pages.length;i++){
       busy(`PDF 만드는 중… ${i+1} / ${pages.length}쪽`);
-      const cv=await window.html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true,scrollX:0,scrollY:0,windowWidth:1100});
-      if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297,undefined,'FAST');
+      /* 사진·도면은 화면 캡처하지 않고 원본 그림을 PDF에 그대로 넣음 (해상도 유지) */
+      const pr=pages[i].getBoundingClientRect(),mm=210/pr.width,hi=[];
+      for(const el of pages[i].querySelectorAll('.bimg')){const m=(el.style.backgroundImage||'').match(/url\(["']?(.*?)["']?\)$/);if(!m)continue;
+        try{const src=await pdfSrc(m[1]),r=el.getBoundingClientRect(),k=Math.min(r.width/src.w,r.height/src.h),w=src.w*k,h=src.h*k;
+          hi.push({src,x:(r.left-pr.left+(r.width-w)/2)*mm,y:(r.top-pr.top+(r.height-h)/2)*mm,w:w*mm,h:h*mm});el.style.visibility='hidden'}catch(e){}}
+      const cv=await window.html2canvas(pages[i],{scale:2.5,backgroundColor:'#ffffff',logging:false,useCORS:true,scrollX:0,scrollY:0,windowWidth:1100});
+      if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297,undefined,'FAST');
+      for(const o of hi)pdf.addImage(o.src.data,o.src.fmt,o.x,o.y,o.w,o.h,o.src.alias,'NONE');
     }
-    st.innerHTML='';busy();window.scrollTo(0,sy);
+    st.innerHTML='';pdfSrcCache.clear();busy();window.scrollTo(0,sy);
     const nm=(($('#fname')?.value)||((D().req.no||'검측요청서')+'_검측요청서')).replace(/[\\/:*?"<>|]/g,'_')+'.pdf';
     await saveFile(nm,pdf.output('blob'));
   }catch(e){busy();$('#stage').innerHTML='';toast('PDF를 만들지 못했습니다: '+(e?.message||e),5000)}
