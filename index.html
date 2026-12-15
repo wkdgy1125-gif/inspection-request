@@ -219,7 +219,7 @@ main.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 
 <div class="modal" id="menuM"><div class="mbox">
   <h3>파일</h3>
-  <p class="hint" style="margin:0">버전 2026-12-03 10:58</p>
+  <p class="hint" style="margin:0">버전 2026-12-15 12:25</p>
   <p class="hint">작성 내용은 이 기기 브라우저에 자동 저장됩니다. 다른 기기로 옮기거나 백업하려면 작업파일(.json)로 저장하세요.</p>
   <button class="btn" id="mSave">작업파일 저장 (.json)</button>
   <div class="drop" style="min-height:48px;padding:8px;font-weight:500"><span>작업파일 불러오기 (.json)</span><input type="file" id="mLoad" accept=".json,application/json" aria-label="작업파일 불러오기"></div>
@@ -306,6 +306,7 @@ main.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 window.GCR_API=window.GCR_API||'https://gcr-api.wkdgy1125.workers.dev';
 const LEDGER=[["GH62-1-A-철콘-001","2025-10-23","철근콘크리트","A-1구간 (X0~X4 / Y'1~Y'3)","지상1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-002","2025-11-03","철근콘크리트","A-2구간 (X0~X6 / Y'3~Y'6)","지상1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-003","2025-11-11","철근콘크리트","A-1구간 (X1~X2 / Y'1)","지상1층 낮은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-004","2025-11-04","철근콘크리트","A-2구간 (X2~X6 / Y'3~Y'6)","지상1층 높은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-005","2025-11-12","철근콘크리트","B-1구간 (X0~X6 / Y'6~Y'9)","지상1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-006","2025-11-17","철근콘크리트","B-1구간(X2~X6 / Y'6~Y'7)","지상1층 높은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-007","2025-11-19","철근콘크리트","C-1구간(X17~X21 / Y'12~Y'17)","지상1층 낮은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-008","2025-11-20","철근콘크리트","C-1구간(X17~X20 / Y'12~Y'16)","지상1층 높은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-009","","철근콘크리트","C-2구간(X12~X17 / Y'16~Y'17)","지상1층 낮은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-010","","철근콘크리트","B-2구간(X7~X11 / Y13~Y17)","지상1층 낮은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-011","","철근콘크리트","C-2구간(X12~X17 / Y'12~Y'16)","지상1층 높은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-012","","철근콘크리트","B-2구간(X7~X11 / Y12~Y15)","지상1층 높은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-013","","철근콘크리트","A-3구간(X6~X12 / Y'1~Y'3)","지상1층 낮은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-014","","철근콘크리트","A-3구간(X9~X12 / Y'1~Y'3)","지상1층 높은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-017","","철근콘크리트","A-3구간 일부(X8~X9 / Y'2~Y'3)","지상1층 낮은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-018","","철근콘크리트","B-3구간(X9~X11 / Y7~Y12","지상1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-019","","철근콘크리트","B-4구간(X12~X17 / Y7~Y12)","지상1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-020","","철근콘크리트","B-1구간(X0~X7 / Y'5~Y'9), A-2구간(X0~X7 / Y'3~Y'8)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-021","","철근콘크리트","A-4구간(X12~X17 / Y1~Y4)","지상1층 낮은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-022","","철근콘크리트","A-1구간(X0~X7 / Y'1~Y'4)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-023","","철근콘크리트","A-3구간(X6~X12 / Y'1~Y'4)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-024","","철근콘크리트","A-4구간(X12~X17 / Y4~Y7)","지상1층 높은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-025","","철근콘크리트","B-3구간(X9~X12 / Y7~Y12)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-026","","철근콘크리트","B-2구간(X8~X12 / Y12~Y17","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-027","","철근콘크리트","A-3-1구간(X6~X12 / Y'1~Y'4)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-028","","철근콘크리트","B-3-1구간(X9~X12 / Y7~Y12)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-029","","철근콘크리트","C-2구간(X12~X17 / Y12~Y17)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-030","","철근콘크리트","A-1-1구간(X4~X7 / Y'1)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-031","","철근콘크리트","C-1구간(X17~X21 / Y12~Y17)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-032","","철근콘크리트","C-3구간(X17~X21 / Y7~Y12)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-033","","철근콘크리트","B-4구간(X12~X17 / Y7~Y12)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-034","","철근콘크리트","C-2-1구간(X14~X16 / Y12~Y14)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-035","","철근콘크리트","A-4구간(X12~X17 / Y2~Y8)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-036","","철근콘크리트","A-3구간(X12~X17 / Y2~Y8)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-037","","철근콘크리트","A구간 코어(X2~X6 / Y'5~Y'7)","지하1층 벽체 및 바닥 스라브","벽체, 슬래브 철근배근",""],["GH62-1-A-철콘-038","","철근콘크리트","C-4구간(X17~X21 / Y1~Y8)","지하1층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-039","","철근콘크리트","C-4구간(X17~X21 / Y1~Y7)","지상1층 낮은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-040","","철근콘크리트","C-3구간(X17~X21 / Y7~Y12)","지하1층 코어 및 주변 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-041","","철근콘크리트","A-3구간(X8~X12 / Y3~Y7)","지하2층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-042","","철근콘크리트","C-4구간(X17~X21 / Y1~Y7)","지상1층 높은바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-043","","철근콘크리트","합벽 1차(Y'1~Y'8)","지하1층 벽체","벽체 철근배근",""],["GH62-1-A-철콘-044","","철근콘크리트","B구간 코어 #4 (X12~X13 / Y10~Y13)","지하1층 코어벽체 및 스라브","벽체, 슬래브 철근배근",""],["GH62-1-A-철콘-045","","철근콘크리트","B-3구간 (X8~X12 / Y6~Y12)","지하2층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-046","","철근콘크리트","합벽 2차(Y'1~Y'8)","지하1층 벽체","벽체 철근배근",""],["GH62-1-A-철콘-047","","철근콘크리트","A-1,A-2구간 기둥 일부(2-2,2-3,2-4,2-8,2-9,1,1-1,2)","지하1층 기둥","기둥 철근배근",""],["GH62-1-A-철콘-048","","철근콘크리트","B동 코어 #3 (X12~X13 / Y7~Y9)","지하1층 벽체 및 스라브","벽체, 슬래브 철근배근",""],["GH62-1-A-철콘-049","","철근콘크리트","남측 합벽 (Y14~Y17 / X13~X18)","지하1층 합벽","벽체 철근배근",""],["GH62-1-A-철콘-050","","철근콘크리트","B-2구간 (X9~X14 / Y12~Y17)","지하2층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-051","","철근콘크리트","A-3구간 일부 (X5~X10 / Y1)","지하2층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-052","","철근콘크리트","A-1구간 (X0~X7 / Y'1~Y'4)","지하2층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-053","","철근콘크리트","A-2구간 (X0~X6 / Y'3~Y'7)","지하2층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-054","","철근콘크리트","B-1구간 (X0~X7 / Y'6~Y'9)","지하2층 바닥 스라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-055","","철근콘크리트","B2F C2 (X12~X17 / Y12~Y17)","슬라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-056","","철근콘크리트","B2F C3 (X19~X21 / Y8~Y12)","슬라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-057","","철근콘크리트","1F A동 코어 #2 EV","(X4~X6, Y'6~Y'7) 벽체 및 슬라브","철근, 거푸집, 동바리",""],["GH62-1-A-철콘-058","","철근콘크리트","B2F C1","(X17~X21/ Y11~Y17)슬라브","데크플레이트, 슬래브 철근배근",""],["GH62-1-A-철콘-059","","철근콘크리트","B1F 남측합벽","(X7~X10)","철근, 거푸집, 동바리",""],["GH62-1-A-철콘-060","","철근콘크리트","B1F 동측합벽 DOWEL","(Y7~Y10, Y14~Y16, X21)","철근, 거푸집, 데크, 동바리",""],["GH62-1-A-철콘-061","","철근콘크리트","B2F C3 (X19~X21 / Y8~Y12)","(X19~X21/ Y8~Y12)슬라브","철근, 거푸집, 데크, 동바리",""],["GH62-1-A-철콘-062","","철근콘크리트","B2F B4","(X13~X17 / Y9~Y12)슬라브","철근, 거푸집, 데크, 동바리",""],["GH62-1-A-철콘-063","","철근콘크리트","B2F A동코어 #1,#2","(X2~X6 / Y'5~Y'7) #1,2 슬라브","철근, 거푸집, 데크, 동바리",""],["GH62-1-A-철콘-064","","철근콘크리트","B2F A4","(X12~X17 / Y5~Y7) 슬라브","철근, 거푸집, 데크, 동바리",""],["GH62-1-A-철콘-065","","철근콘크리트","B2F C4","(X17~X21/ Y3~Y7) 슬라브","철근, 거푸집, 데크, 동바리",""],["GH62-1-A-철콘-066","","철근콘크리트","1F A동 코어","(X2~X6 / Y'5~Y'6) #1,2 벽체","철근, 거푸집, 데크, 동바리",""],["GH62-1-A-철콘-067","","철근콘크리트","B1F 남측합벽","(X13~X18) 벽체","철근, 거푸집, 데크, 동바리",""],["GH62-1-A-철콘-068","","철근콘크리트","B2F A4-1","(X9~X12 / Y3~Y5) 슬라브","철근, 거푸집, 데크, 동바리",""],["GH62-1-A-철콘-069","2026-10-12","철근콘크리트","B1F A1,A2,B1,B3","(X0~X4, Y'1~Y'8),  (X11~X12/Y9~Y11) 기둥","철근, 거푸집, 데크, 동바리","2026-10-12"],["GH62-1-A-철콘-070","2026-10-12","철근콘크리트","B1F C동코어","#5,6 (X18~X20/Y5~Y13)벽체","철근, 거푸집, 데크, 동바리","2026-10-12"],["GH62-1-A-철콘-071","2026-10-14","철근콘크리트","B2F B동코어","(X12~13/ Y7~Y12) 슬라브","철근, 거푸집, 데크, 동바리","2026-10-14"],["GH62-1-A-철콘-072","2026-10-15","철근콘크리트","B2F C4 잔여구간","(X17~X21/ Y1~Y4) 슬라브","철근, 거푸집, 데크, 동바리","2026-10-15"],["GH62-1-A-철콘-073","2026-10-20","철근콘크리트","B1F 기둥","(X1~X6, Y'1~Y'8),  (X11~X12/Y9~Y11) 기둥 (6EA)","철근, 거푸집, 데크, 동바리","2026-10-20"],["GH62-1-A-철콘-074","2026-10-21","철근콘크리트","1F B동코어","(X12~X13 /Y7~Y13)벽체,슬라브","철근, 거푸집, 데크, 동바리","2026-10-21"],["GH62-1-A-철콘-075","2026-10-27","철근콘크리트","B2F C동코어","(X18~X19/ Y5~Y14)슬라브","철근, 거푸집, 데크, 동바리","2026-10-27"],["GH62-1-A-철콘-076","2026-10-28","철근콘크리트","B1F 기둥","(X2~X6, Y'1~Y'8),  (X11~X12/Y9~Y11) 기둥 (7EA)","철근, 거푸집, 데크, 동바리","2026-10-28"],["GH62-1-A-철콘-077","2026-10-29","철근콘크리트","B2F 서측합벽","(Y'1~Y'6)","철근, 거푸집, 데크, 동바리","2026-10-29"],["GH62-1-A-철콘-078","2026-11-02","철근콘크리트","B1F A2구간","(X6~X7/ Y'4)기둥(2EA)","철근, 거푸집, 데크, 동바리","2026-11-02"],["GH62-1-A-철콘-079","2026-11-02","철근콘크리트","B1F 동측합벽","(X7~X10/ Y14~Y16)벽체","철근, 거푸집, 데크, 동바리","2026-11-02"],["GH62-1-A-철콘-080","2026-11-04","철근콘크리트","B2F 서측합벽","(Y'6~Y'8)벽체","철근, 거푸집, 데크, 동바리","2026-11-04"],["GH62-1-A-철콘-081","2026-11-12","철근콘크리트","B1F B1구간 베이스","(X1~X6/Y'8~Y'9)합벽","철근, 거푸집, 데크, 동바리","2026-11-12"],["GH62-1-A-철콘-082","2026-11-12","철근콘크리트","B1F B2,B3,C3구간","(X7~X16/ Y'4~Y'9) 기둥","철근, 거푸집, 데크, 동바리","2026-11-12"],["GH62-1-A-철콘-083","2026-11-13","철근콘크리트","2F A동코어#1,2","(X2~X6/Y'5~Y'6) 벽체및 슬라브","철근, 거푸집, 데크, 동바리","2026-11-13"],["GH62-1-A-철콘-084","2026-11-13","철근콘크리트","B1F A4구간 타워3호기","(X15~X16 / Y'4~Y'5)기둥","철근, 거푸집, 데크, 동바리","2026-11-13"],["GH62-1-A-철콘-085","2026-11-15","철근콘크리트","층 / 존 / 부위","(X 열 / Y열 ) 부위","철근, 거푸집, 데크, 동바리","2026-11-15"]];
 const PEOPLE=[];
+const LEDGER_MECH=[["GH62-검측-(기계)-설비-2BL001","2025-10-27","공조위생설비공사","지상1층 1-1 ZONE ( X6 ~ X9, Y'1 ~ Y'5 )","","급수 및 배수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL002","2025-11-12","공조위생설비공사","지상1층 1-1, 2-1 ZONE ( X4 ~ X10, Y'1 ~ Y'6 )","","급수 및 배수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL003","2025-11-18","공조위생설비공사","지상1층 2-1 ZONE ( X7 ~ X9, Y'8 ~ Y'9 )","","급수 및 배수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL004","2025-11-24","공조위생설비공사","지상1층 1-2 ZONE ( X8 ~ X14, Y'0 ~ Y'5 )","","조경 및 급,배수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL005","2025-12-08","공조위생설비공사","지상1층 3-1 ZONE ( X25 ~ X35, Y'1 ~ Y'4 )","","가스, 슬러지 및 조경 및 급,배수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL006","2025-12-16","공조위생설비공사","지상1층 3-1 ZONE ( X31 ~ X32, Y'1 ~ Y'2 )","","조경 급수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL007","2025-12-22","공조위생설비공사","지상1층 1-3, 3-2 ZONE ( X16 ~ X24, Y1 ~ Y4 )","","조경 및 급,배수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL008","2025-12-29","공조위생설비공사","지상1층 3-2 ZONE ( X20 ~ X26, Y1 ~ Y5 )","","조경 급,배수 및 수경인입 스리브 시공",""],["GH62-검측-(기계)-설비-2BL009","2026-01-05","공조위생설비공사","지상1층 3-2 ZONE ( X22 ~ X24, Y1 ~ Y3 )","","급수 및 배수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL010","2026-01-06","공조위생설비공사","지상1층 2-3 ZONE ( X8 ~ X14, Y4 ~ Y9 )","","조경 및 급,배수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL011","2026-01-12","공조위생설비공사","지상1층 1-3,3-1 ZONE (X16 ~17 Y3 ~ Y4, X31 ~ X33 Y'1 ~ Y'5 )","","PIPE SHAFT 내 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL012","2026-01-14","공조위생설비공사","지상1층 3-2 ZONE (X23 ~ X24, Y2 ~ Y3 )","","PIPE SHAFT 내 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL013","2026-01-20","공조위생설비공사","지상1층 2-3 ZONE (X9 ~ X10, Y8 ~ Y9 )","","화장실 PS 내 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL014","2026-01-20","공조위생설비공사","지상1층 2-2 ZONE (X9 ~ X10, Y8 ~ Y9 )","","화장실 PS 내 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL015","2026-01-27","공조위생설비공사","지상1층 1-4 ZONE (X17 ~ X20, Y5 ~ Y6 )","","조경 및 급,배수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL016","2026-01-29","공조위생설비공사","지상1층 3-3 ZONE (X21 ~ X22, Y5 ~ Y6 )","","급수 스리브 시공",""],["GH62-검측-(기계)-설비-2BL017","2026-02-09","공조위생설비공사","지상1층 1-4 ZONE (X15 ~ X17, Y8 ~ Y9 )","","화장실 및 PS 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL018","2026-02-25","공조위생설비공사","지하1층 A-1 ZONE (X7 ~ X9, Y2 ~ Y5 )","","화장실 및 PS 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL019","2026-03-10","공조위생설비공사","지하1층 B-1 ZONE (X5 ~ X9, Y9 ~ Y13 )","","재활용분리수거장 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL020","2026-03-10","공조위생설비공사","지상1층 3-4 ZONE (X22 ~ X24, Y8 ~ Y9)","","남자화장실 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL021","2026-03-16","공조위생설비공사","지하1층 A-2 ZONE (X9 ~ X11, Y2 ~ Y5)","","PIPE SHAFT 내 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL022","2026-03-24","공조위생설비공사","지하1층 A-1 ZONE (X8 ~ X9, Y1 ~ Y5)","","PIPE SHAFT 내 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL023","2026-03-25","공조위생설비공사","지하1층 C-1 ZONE (X27 ~ X29, Y3 ~ Y6)","","재활용분리수거장 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL024","2026-03-27","공조위생설비공사","지하1층 B-3 ZONE (X9 ~ X11, Y7 ~ Y9)","","화장실 및 PS 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL025","2026-04-03","공조위생설비공사","지하1층 A-3 ZONE (X15 ~ X16, Y2 ~ Y3)","","PIPE SHAFT 내 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL026","2026-04-08","공조위생설비공사","지하1층 C-2 ZONE (X22 ~ X25, Y1 ~ Y3)","","PIPE SHAFT 및 트렌치 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL027","2026-04-10","공조위생설비공사","지하1층 C-1 ZONE (X31 ~ X32, Y'4 ~ Y'5)","","PIPE SHAFT 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL028","2026-04-13","공조위생설비공사","지상1층 3-4 ZONE (X27 ~ X28, Y8 ~ Y11')","","화장실 및 배수 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL029","2026-04-20","공조위생설비공사","지하1층 A-4 ZONE (X14 ~ X17, Y6 ~ Y8)","","화장실 및 PIPE SHAFT 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL030","2026-04-21","공조위생설비공사","지하1층 C-1 ZONE (X27 ~ X29, Y5 ~ Y6)","","재활용분리수거장 바닥스리브 시공",""],["GH62-검측-(기계)-설비-2BL031","2026-05-18","공조위생설비공사","지하1층 C-3 ZONE (X23 ~ X25, Y6 ~ Y9)","","화장실, 샤워실 및 PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL032","2026-05-19","공조위생설비공사","지하1층 C-1 ZONE (X34 ~ X35, Y'1 ~ Y'2)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL033","2026-06-05","공조위생설비공사","지하1층 C-1,C-2 ZONE (X26 ~ X35, Y'0 ~ Y'1)","","합벽구간 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL034","2026-06-16","공조위생설비공사","지하1층 B-4 ZONE (X16 ~ X17, Y8 ~ Y9)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL035","2026-06-16","공조위생설비공사","지하1층 C-3 ZONE (X23 ~ X24, Y8 ~ Y9)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL036","2026-07-02","공조위생설비공사","지하2층 B-3 ZONE (X9 ~ X14, Y4 ~ Y8)","","화장실 및 인서트플레이트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL037","2026-07-06","공조위생설비공사","지하2층 B-2 ZONE (X9 ~ X14, Y8 ~ Y13)","","인서트플레이트 및 인서트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL038","2026-07-09","공조위생설비공사","지하2층 A-2 ZONE (X8 ~ X9, Y3 ~ Y5)","","인서트플레이트 및 인서트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL039","2026-07-09","공조위생설비공사","지하2층 A-1 ZONE (X4 ~ X6, Y0 ~ Y1)","","소화수조실 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL040","2026-07-14","공조위생설비공사","지하1층 기부채납 어린이집 (X2 ~ X3, Y1 ~ Y2)","","펌핑 오배수관 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL041","2026-07-23","공조위생설비공사","지하1층 A동 #1코어 (X9 ~ X11, Y2 ~ Y5)","","PIPE SHAFT 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL042","2026-07-27","공조위생설비공사","지하1층 A동 #2코어 (X9 ~ X10, Y7 ~ Y8)","","PIPE SHAFT 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL043","2026-08-04","공조위생설비공사","지상1층 A동 #1코어 (X9 ~ X10, Y2 ~ Y4)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL044","2026-08-14","공조위생설비공사","지상1층 A동 #2코어 (X9 ~ X11, Y7 ~ Y9)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL045","2026-08-19","공조위생설비공사","지하1층 C-4 Zone (X25 ~ X33, Y'6 ~ Y10)","","PIPE SHAFT 및 화장실 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL046","2026-08-31","공조위생설비공사","지하2층 A-4 Zone (X14 ~ X20, Y5 ~ Y9)","","화장실 및 인서트 플레이트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL047","2026-09-03","공조위생설비공사","지상1층 A-3 Zone (X15 ~ X17, Y2 ~ Y3)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL048","2026-09-08","공조위생설비공사","지하2층 A-3 Zone (X18 ~ X19, Y4 ~ Y5)","","인서트플레이트 및 인서트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL049","2026-09-08","공조위생설비공사","지하2층 B-4 Zone (X14 ~ X20, Y9 ~ Y12)","","화장실 및 인서트 플레이트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL050","2026-09-15","공조위생설비공사","지하2층 C-3 Zone (X20 ~ X26, Y5 ~ Y9)","","화장실 및 인서트 플레이트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL051","2026-09-21","공조위생설비공사","지하2층 B-4 Zone (X23 ~ X24, Y8 ~ Y9)","","화장실 SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL052","2026-09-21","공조위생설비공사","지상1층 A동코어 #1 (X9 ~ X11, Y2 ~ Y5)","","PIPE SHAFT 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL053","2026-09-29","공조위생설비공사","지하1층 C-1 Zone (X29 ~ X33, Y9 ~ Y11)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL054","2026-10-01","공조위생설비공사","지상1층 A동코어 #2 (X9 ~ X11, Y7 ~ Y9)","","PIPE SHAFT 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL055","2026-10-07","공조위생설비공사","지하2층 C-4 Zone (X20 ~ X26, Y9 ~ Y13)","","급수 및 배수 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL056","2026-10-14","공조위생설비공사","지하1층 A-4 Zone (X14 ~ X17, Y6 ~ Y8)","","급수 및 배수 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL056","2026-10-14","공조위생설비공사","지하1층 A-4 Zone (X20 ~ X26, Y9 ~ Y13)","","PIPE SHAFT 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL057","2026-10-14","공조위생설비공사","지하1층 C-4 Zone (X22 ~ X24, Y6 ~ Y9)","","PIPE SHAFT 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL058","2026-10-14","공조위생설비공사","지하1층 B동코어 #3 (X31 ~ X33, Y7 ~ Y9)","","PIPE SHAFT 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL059","2026-10-21","공조위생설비공사","지하2층 A-1 Zone (X7 ~ X9, Y1 ~ Y3)","","바닥배수 및 인서트플레이트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL060","2026-10-21","공조위생설비공사","지하2층 A-1 Zone (X8 ~ X9, Y4 ~ Y5)\n지하2층 A-4 Zone (X17 ~ X18, Y6 ~ Y7)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL061","2026-10-26","공조위생설비공사","지하2층 C-4 Zone (X8 ~ X9, Y4 ~ Y5)","","인서트 플레이트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL062","2026-10-26","공조위생설비공사","지상1층 B동코어#2 (X22 ~ X24, Y6 ~ Y9)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL063","2026-10-27","공조위생설비공사","지하1층 C-1 Zone (동측합벽) (X29 ~ X34, Y6 ~ Y12)","","시수인및 및 지역난방 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL064","2026-11-02","공조위생설비공사","지상1층 A-1 Zone (기부채납 어린이집) (X3 ~ X4, Y1 ~ Y4)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL065","2026-11-02","공조위생설비공사","지상1층 B동코어#1 (X16 ~ X17, Y6 ~ Y8)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL066","2026-11-03","공조위생설비공사","지하2층 C-1 Zone (X28 ~ X29, Y11~ Y12)\n지하2층 C-1 Zone (X23 ~ X24, Y8 ~ Y9)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL067","2026-11-04","공조위생설비공사","지상2층 A-2 Zone (X7 ~ X8, Y8~ Y9)","","PIPE SHAFT 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL068","2026-11-04","공조위생설비공사","지하2층 A-2 Zone (X8 ~ X13, Y1~ Y5)","","PIPE SHAFT 및 인서트 플레이트 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL069","2026-11-06","공조위생설비공사","지하2층 공조실 (X12 ~ X14, Y8~ Y10)","","공조 외기 및 배기 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL070","2026-11-09","공조위생설비공사","지상1층 B동코어 #3 (X31 ~ X33, Y7~ Y9)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL071","2026-11-10","공조위생설비공사","지하2층 영화관 (X20 ~ X21, Y7~ Y8)","","공조 급기 및 배기 벽체슬리브 시공",""],["GH62-검측-(기계)-설비-2BL072","2026-11-23","공조위생설비공사","지상2층 A동코어 #2 및 B-1, B-2, B-3 Zone (X5 ~ X12, Y7~ Y12)","","PIPE SHAFT 바닥슬리브 시공",""],["GH62-검측-(기계)-설비-2BL073","2026-11-24","공조위생설비공사","지하2층 C-1, C-4 Zone (X26 ~ X35, Y6~ Y9)","","화장실 및 인서트 플레이트 바닥슬리브 시공",""],["GH62-검측-기계(설비)-2BL074","2026-11-26","공조위생설비공사","지하2층 A-3 Zone (X13 ~ X19, Y1~ Y5)","","인서트 플레이트 시공",""],["GH62-검측-기계(설비)-2BL075","2026-12-01","공조위생설비공사","지상1층 B동코어 #1 (X15 ~ X17, Y6 ~ Y9)","","PIPE SHAFT 벽체슬리브 시공",""],["GH62-검측-기계(설비)-2BL076","2026-12-03","공조위생설비공사","지하2층 영화관 (X19 ~ X20, Y7 ~ Y8)","","배기덕트 벽체슬리브 시공",""],["GH62-검측-기계(설비)-2BL077","2026-12-09","공조위생설비공사","지상1층 A-2 Zone (X5 ~ X6, Y2 ~ Y4)","","급수 및 배수 벽체슬리브 시공",""]];
 
 </script>
 <script>
@@ -342,6 +343,21 @@ const CK={
    {a:'기본외업무',b:'콘크리트 타설',it:[['슬럼프와 공기량 확인','배합보고서'],['다짐기 기준대로 사용 확인','현장확인'],['콘크리트면 고르기 확인 (휘니셔)','설계도서']]}]]}
 };
 CK.all.wide=CK.all.sign4=true;CK.all.title='공종별 감리 체크리스트';
+/* 기계설비 (원본 엑셀 '체크리스트', '체크리스트2' 양식) */
+CK.msleeve={name:'기계설비 · 슬리브',cat:'설비',nob:true,cols:['시공사','감리단'],
+  spec:{w:[8.3,8.3,42.6,16.6,8.6,8.6,8.6],title:39.9,meta:29.4,ch:[22.5,22.5],item:38.25,foot:[32.4,32.4,32.4],fs:11,tfs:20},
+  pages:[[{a:'기본 업무',b:'',it:[['슬리브는 건축 바닥선을 확인하여 정확한 위치 및 배관(덕트)의 크기를 고려하여 시공 설치 되었는가?',''],['옥외매립부위는 지수판, 관통 슬리브를 사용하고 위치 및 크기는 적절하게 설치하였는가?',''],['슬리브의 재료 강도는 좋은가?',''],
+   ['슬리브의 레벨은 배관(덕트) 구배에 적합하고 정확하게 설치 되었는가?',''],['슬리브는 위치 변동이 없도록 견고히 고정되고 설치 후 철근 보강 등 마감처리 상태는 양호한가?',''],['슬리브 주위의 틈새가 발생되지 않도록 시공하였는가?',''],
+   ['자재 정리정돈 상태는 양호하고 작업자의 안전관리 상태는 양호한가?',''],['타 공정 (건축,기계,전기)과 관련 사항은 없는가?',''],['관통부의 위치가 변경될 수 있으므로 분기 배관의 경우 슬리브 주위에 배관되지 않도록 하였는가?','']]}]]};
+CK.mgen={name:'기계설비 · 일반 배관',cat:'설비',sign4:true,cols:['적합','부적합'],
+  spec:{w:[8.6,8.6,42.6,16.1,8.6,8.6,21.3],title:39.9,meta:29.4,ch:[22.5,22.5],item:38.25,foot:[32.25,32.25,32.25,32.25,32.4],fs:11,tfs:20},
+  pages:[[{a:'기본 업무',b:'도서',it:[['선정된 기자재 관련 설치계획 및 시공도확인',''],['설계도, 특기시방서 확인','']]},
+   {a:'기본 업무',b:'기기 및 자재',it:[['KS 등의 기기 및 자재성능 관련 서류 확인·검토(냉,온수 배관, 냉각수 배관, 냉매배관, 증기 배관, 기타 배관 및 보온재, 발열선)','']]},
+   {a:'기본 업무',b:'시공',it:[['타 분야 공종과의 연관부분(간섭 및 구조, 치수, 마감 등) 확인·검토',''],['물배관의 전기설비로부터의 이격 확인',''],['관경 확인',''],['관 관통부위의 틈새채움(방화구획 등 규정 준수여부 포함) 확인','','','','관통부 작업 시 적합한 내화채움구조시스템으로 작업'],
+     ['신축이음부 양쪽 배관의 서포트 설치 확인',''],['내화성능을 확보한 보온재의 사용여부 확인(해당 부분 에 한함)','']]},
+   {a:'기본 업무',b:'공사 완료',it:[['최종 마감상태 육안확인',''],['시운전 확인','']]}]]};
+/* 체크리스트 종류: 공종 전용 양식이 있으면 그 양식만, 없으면 공통 양식 */
+const ckTypes=cc=>{const own=Object.entries(CK).filter(([k,v])=>v.cat===cc);return own.length?own:Object.entries(CK).filter(([k,v])=>!v.cat)};
 const ckItems=t=>CK[t].pages.flat().flatMap(g=>g.it);
 const MARKS=['','○','✕','N/A'];
 const BUILDER=['김장효','김동식','장버들'], SUPER=['이돈석','장건','유일재','김세환','임재강'];
@@ -375,9 +391,19 @@ let svT;const save=()=>{delete S.__fresh;clearTimeout(svT);svT=setTimeout(()=>{k
 
 /* ---------- 검측대장 ---------- */
 const ledRow=no=>S.ledger.find(r=>r[0]===no);
-const DEFCATS=[{code:'철콘',name:'철근콘크리트',items:'철근, 거푸집, 데크, 동바리'},{code:'철골',name:'철골',items:'철골 세우기, 볼트 체결, 용접'}];
+const MECH_PROF={project:'가양동 CJ공장부지 특별계획구역 2BL',loc:'공조위생설비공사',to:'가양동 CJ공장부지 특별계획구역 2BL 감리단',rTo:'가양동 CJ공장부지 특별계획구역 2BL 현장 대리인',
+  lab1:'담 당 자',lab2:'현 장 대 리 인',badge:false,staff:'이경호',agent:'정희성',sup1:'홍순철',sup2:'김현섭',c1:'이경호',c2:'류재원',s1:'김현섭',s2:'홍순철',type:'msleeve'};
+const DEFCATS=[{code:'철콘',name:'철근콘크리트',items:'철근, 거푸집, 데크, 동바리'},{code:'철골',name:'철골',items:'철골 세우기, 볼트 체결, 용접'},
+  {code:'설비',name:'기계설비',items:'급수 및 배수 스리브 시공',re:'기계|설비',prof:MECH_PROF}];
+/* 기본 공종이 빠져 있으면 채워 넣음 (공유 데이터에도 반영) */
+function ensureCats(){const c=cats();let ch=false;
+  for(const d of DEFCATS){const x=c.find(y=>y.code===d.code);if(!x){c.push(JSON.parse(JSON.stringify(d)));ch=true}else{if(d.re&&!x.re){x.re=d.re;ch=true}if(d.prof&&!x.prof){x.prof=JSON.parse(JSON.stringify(d.prof));ch=true}}}
+  if(typeof LEDGER_MECH!=='undefined'&&!S.ledger.some(r=>catOf(r[0])==='설비')){S.ledger.push(...LEDGER_MECH.map(r=>r.slice()));ch=true}
+  return ch}
 const cats=()=>(S.cats&&S.cats.length)?S.cats:(S.cats=DEFCATS.map(c=>({...c})));
-const catOf=no=>{const p=String(no||'').split('-');return p.length>=2?p[p.length-2]:''};
+const catOf=no=>{no=String(no||'');for(const c of (S.cats||DEFCATS))if(c.re&&new RegExp(c.re).test(no))return c.code;const p=no.split('-');return p.length>=2?p[p.length-2]:''};
+const catObj=no=>cats().find(c=>c.code===catOf(no));
+const projName=()=>catObj(D().req.no||D().led)?.prof?.project||S.project;
 const curCat=()=>{const c=cats();if(!S.cat||!c.some(x=>x.code===S.cat))S.cat=catOf(D().led||D().req.no)||c[0].code;return S.cat};
 function fillLedSel(){
   const cur=D().led,cc=curCat();
@@ -399,6 +425,12 @@ function fillFromLedger(no){
 const chkFromReq=q=>{const r=ledRow(q.no);if(r)return{work:q.loc||r[2]||'',sub:q.items||r[5]||'',part:String(r[3]||'').trim(),pos:String(r[4]||'').trim()};
   const pt=String(q.part||'').trim(),i=pt.indexOf('(');return{work:q.loc||'',sub:q.items||'',part:i>0?pt.slice(0,i).trim():pt,pos:i>0?pt.slice(i).trim():''}};
 function syncChk(d,_,force){const b=chkFromReq(d.req),a=d.chk._auto||{};for(const k in b){const cur=String(d.chk[k]||'');if(force||!cur||cur===a[k]||(!d.chk._auto&&_&&cur===chkFromReq(_)[k]))d.chk[k]=b[k]}d.chk._auto=b}
+/* 공종별 기본값(수신·서명자·체크리스트 종류 등)을 새 요청서에 적용 */
+function applyProf(d,no){const p=catObj(no)?.prof;if(!p)return;const q=d.req,c=d.chk;
+  Object.assign(q,{to:p.to||q.to,rTo:p.rTo||q.rTo,loc:p.loc||q.loc,lab1:p.lab1||'',lab2:p.lab2||'',badge:p.badge!==undefined?p.badge:q.badge});
+  for(const k of ['staff','agent','sup1','sup2'])if(p[k])q[k]={name:p[k],sig:''};for(const k of ['c1','c2','s1','s2'])if(p[k])c[k]={name:p[k],sig:''};
+  if(p.type&&CK[p.type]){const it=String((ledRow(no)||[])[5]||'');c.type=p.type==='msleeve'&&it&&!/스리브|슬리브/.test(it)?'mgen':p.type}
+  c.work=p.loc||c.work}
 const keyOf=no=>(encodeURIComponent(String(no||'draft')).replace(/%/g,'~').replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,180))||'draft';
 /* 요청서 번호는 항상 검측대장 문서번호를 따름 (저장된 옛 번호가 남아 있어도 바로잡음) */
 function fixNo(o,key){const r=S.ledger.find(x=>keyOf(x[0])===key);if(r&&o&&o.req){o.led=r[0];o.req.no=r[0]}return o}
@@ -411,16 +443,17 @@ async function switchDoc(no,fresh){
   const oldKey=curKeyOf();clearTimeout(syncT);if(DBX)await doSync();await kvPut('doc:'+oldKey,D());
   const key=keyOf(no);const cached=fresh?null:await kvGet('doc:'+key);
   if(cached&&cached.req){S.doc=fixNo(cached,key);const b=blankDoc();for(const k of Object.keys(b))if(S.doc[k]===undefined)S.doc[k]=b[k]}
-  else{const keep=D().ros.rows.map(r=>({...r,sig:''}));S.doc=blankDoc();S.doc.ros.rows=keep;seedMarks();fillFromLedger(no);if(!ledRow(no)){S.doc.led=no;S.doc.req.no=no}}
+  else{const keep=D().ros.rows.map(r=>({...r,sig:''}));S.doc=blankDoc();applyProf(S.doc,no);S.doc.ros.rows=keep;seedMarks();fillFromLedger(no);if(!ledRow(no)){S.doc.led=no;S.doc.req.no=no}}
   kvPut('state',S);render();if(DBX)openDoc(key);
 }
 function applyLedger(no){switchDoc(no).then(()=>toast(`${no} 검측요청서를 열었습니다`))}
 function nextNo(){
-  const cc=curCat();const rows=S.ledger.filter(r=>catOf(r[0])===cc);
-  const nums=rows.map(r=>+(r[0].match(/(\d+)$/)||[0,0])[1]);
+  const cc=curCat();const rows=S.ledger.filter(r=>catOf(r[0])===cc&&/\d+$/.test(r[0]));
+  if(rows.length){const last=rows.reduce((a,r)=>+(r[0].match(/(\d+)$/)[1])>=+(a[0].match(/(\d+)$/)[1])?r:a);const m=last[0].match(/^(.*?)(\d+)$/);return m[1]+String(+m[2]+1).padStart(m[2].length,'0')}
   const tmpl=(S.ledger[0]?.[0]||'GH62-1-A-철콘-000').split('-');tmpl[tmpl.length-2]=cc;tmpl[tmpl.length-1]='';
-  return tmpl.join('-')+String(Math.max(0,...nums)+1).padStart(3,'0');
+  return tmpl.join('-')+'001';
 }
+
 
 /* ---------- 페이지 HTML ---------- */
 const sigH=(o,wide)=>`<span class="sg${wide?' w':''}">${esc(sp(o.name))}&nbsp;&nbsp;&nbsp;&nbsp;<span class="in">(인)${o.sig?`<img src="${o.sig}" alt="">`:''}</span></span>`;
@@ -434,7 +467,7 @@ function pgReq(){
   <div class="ln" style="margin-top:12px">다음과 같은 세부공종에 대하여 검측요청하오니 검사 후 승인하여 주시기 바랍니다.</div>
   <table style="margin-top:28px"><tr><td class="lb">${J('위치및공종')}</td><td>${esc(r.loc)}</td></tr><tr><td class="lb">${J('검측부위')}</td><td>${esc(r.part)}</td></tr><tr><td class="lb">${J('검측요구일시')}</td><td>${fmtD(r.reqDate)}</td></tr><tr><td class="lb">${J('검측사항')}</td><td>${esc(r.items)}</td></tr></table>
   <div class="ln"><span class="l">${J('붙임')}</span>:<span>${esc(r.attach)}</span></div>
-  <div class="sign" style="margin-top:72px"><div><span>시공사 담당직원 :</span>${sigH(r.staff)}</div><div><span>현 장 대 리 인 :</span>${sigH(r.agent)}</div></div>
+  <div class="sign" style="margin-top:72px"><div><span>${esc(r.lab1||'시공사 담당직원')} :</span>${sigH(r.staff)}</div><div><span>${esc(r.lab2||'현 장 대 리 인')} :</span>${sigH(r.agent)}</div></div>
   <div class="dash"></div>
   <h2>검측결과통보</h2>
   <div class="ln"><span class="l">${J('번호')}</span>:<span>${esc(r.rNo)}</span></div>
@@ -452,19 +485,19 @@ const CKSPEC={
 };
 function pgChk(){
   const c0=D().chk,def=CK[c0.type]||CK.deck,all=!!def.wide,s4=!!def.sign4,T=all?8:7;
-  const sp=all?CKSPEC.wide:CKSPEC.std;const nn=o=>({name:o.name,sig:o.sig||''});
+  const sp=def.spec||(all?CKSPEC.wide:CKSPEC.std),nob=!!def.nob;const nn=o=>({name:o.name,sig:o.sig||''});
   const c={...c0,cDate:D().req.date,sDate:'',c1:nn(c0.c1),c2:nn(c0.c2),s1:nn(c0.s1),s2:nn(c0.s2)};
   const cols=def.cols||['시공사','감리단'];
   const W=794-168,natW=sp.w.reduce((a,x)=>a+x*7+5,0),kx=W/natW,AV=1123-66-52;
   const cg='<colgroup>'+sp.w.map(x=>`<col style="width:${((x*7+5)/natW*100).toFixed(2)}%">`).join('')+'</colgroup>';
   const fsx=sp.fs*1.333*kx,px=pt=>pt*1.333;
-  const footRows=s4?sp.foot.slice(0,4):(all?[sp.foot[0],sp.foot[3]]:sp.foot.slice(0,2));const attPt=all?sp.foot[4]:sp.foot[2];   /* 첨부자료 행 (원본 엑셀) */
+  const footRows=s4?sp.foot.slice(0,4):(all?[sp.foot[0],sp.foot[3]]:sp.foot.slice(0,2));const attPt=(all||s4)?sp.foot[4]:sp.foot[2];   /* 첨부자료 행 (원본 엑셀) */
   let idx=0;
   const pages=def.pages.map((groups,pi)=>{
     const n=Math.max(1,groups.reduce((s,g)=>s+g.it.length,0));const last=pi===def.pages.length-1,showTitle=!(sp.noRepeat&&pi>0);
     const fixedPt=(showTitle?sp.title+sp.meta*2:0)+sp.ch[0]+sp.ch[1]+(last?footRows.reduce((a,x)=>a+x,0)+attPt:0);
     let itemPt=Array.isArray(sp.item)?sp.item[Math.min(pi,sp.item.length-1)]:sp.item;
-    if(!all)itemPt=22;/* 항목이 적어도 행을 늘리지 않고, 남는 자리는 빈 칸으로 채움 */
+    if(!all)itemPt=def.spec?Math.min(itemPt,26):22;/* 항목이 적어도 행을 늘리지 않고, 남는 자리는 빈 칸으로 채움 */
     const ky=Math.min(1,AV/px(fixedPt+itemPt*n));const h=pt=>(px(pt)*ky).toFixed(1)+'px';
     const fs=(fsx*(ky<.9?Math.sqrt(ky):1)).toFixed(2);
     const head=(showTitle?`<tr style="height:${h(sp.title)}"><td colspan="${all?4:3}" class="ttl" style="font-size:${(sp.tfs*1.333*kx*Math.min(1,Math.sqrt(ky))).toFixed(1)}px">${esc(def.title||'공종별 감리 검측 체크리스트')}</td><th>문서번호</th><td colspan="3" class="c">${esc(D().req.no)}</td></tr>
@@ -474,7 +507,7 @@ function pgChk(){
     let rows='';groups.forEach(g=>{if(!g.blank&&!String(g.a||'').trim())g.a='기본 업무'});const runs=[];let lr=null;groups.forEach((g,gi)=>{const p=groups[gi-1];if(!g.blank&&p&&!p.blank&&p.a===g.a&&lr){lr.n+=g.it.length;runs.push(null)}else{lr=g.blank?null:{n:g.it.length};runs.push(lr)}});
     groups.forEach((g,gi)=>g.it.forEach((it,k)=>{
       idx++;const ru=runs[gi];
-      const ab=g.blank?'<td></td><td></td>':`${ru&&k===0?`<td rowspan="${ru.n}" class="gr">${br(ru.n>4?String(g.a).replace(/\s/g,'').split('').join('\n'):g.a)}</td>`:''}${k===0?`<td rowspan="${g.it.length}" class="gr">${br(String(g.b).replace(/ /g,'\n'))}</td>`:''}`;
+      const ab=g.blank?(nob?'<td colspan="2"></td>':'<td></td><td></td>'):nob?(ru&&k===0?`<td rowspan="${ru.n}" colspan="2" class="gr">${br(g.a)}</td>`:''):`${ru&&k===0?`<td rowspan="${ru.n}" class="gr">${br(ru.n>4?String(g.a).replace(/\s/g,'').split('').join('\n'):g.a)}</td>`:''}${k===0?`<td rowspan="${g.it.length}" class="gr">${br(String(g.b).replace(/ /g,'\n'))}</td>`:''}`;
       rows+=`<tr class="ir" style="height:${h(itemPt)}">${ab}<td class="it" colspan="${all?2:1}">${br(it[0])}</td><td class="c">${br(it[1])}</td><td class="mk">${esc(it[2]||'')}</td><td class="mk">${esc(it[3]||'')}</td><td class="c">${br(it[4]||'')}</td></tr>`;
     }));
     let foot='';
@@ -485,7 +518,7 @@ function pgChk(){
       :`<tr style="height:${fr[0]}"><th colspan="${L}">시공자점검일</th><td colspan="${T-L-4}" class="c">${fmtYMD(c.cDate)}</td><th class="nw">공종별 시공 관리자</th><td colspan="3" class="c">${sigH(c.c2,1)}</td></tr>
         <tr style="height:${fr[1]}"><th colspan="${L}">감리자점검일</th><td colspan="${T-L-4}" class="c">${fmtYMD(c.sDate)}</td><th class="nw">건축사보<br>(공종별 감리책임자)</th><td colspan="3" class="c">${sigH(c.s2,1)}</td></tr>`;
     foot+=att;}
-    const padTr=`<tr class="pad" style="height:${h(itemPt)}"><td></td><td></td><td colspan="${all?2:1}"></td><td></td><td></td><td></td><td></td></tr>`;
+    const padTr=`<tr class="pad" style="height:${h(itemPt)}">${nob?'<td colspan="2"></td>':'<td></td><td></td>'}<td colspan="${all?2:1}"></td><td></td><td></td><td></td><td></td></tr>`;
     return `<div class="page"><div class="cl" data-rh="${(px(itemPt)*ky).toFixed(1)}" data-pad='${padTr}' style="font-size:${fs}px"><table>${cg}${head}${rows}${foot}</table></div></div>`;
   });
   return pages.join('');
@@ -495,7 +528,7 @@ function pgDwg(){
   const d=D().dwg,list=d.list.length?d.list:[{img:''}];
   return list.map(it=>`<div class="page"><div class="dw"><div class="tt">시공 위치 도면</div>
    <table><colgroup><col style="width:12.4%"><col style="width:36.4%"><col style="width:12.1%"><col></colgroup>
-   <tr class="r1"><td>공 사 명</td><td colspan="3">${esc(S.project)}</td></tr>
+   <tr class="r1"><td>공 사 명</td><td colspan="3">${esc(projName())}</td></tr>
    <tr class="r2"><td rowspan="2">공&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;종</td><td rowspan="2">${esc(d.work)}</td><td rowspan="2">세부공종</td><td class="nb">${esc(d.sub1)}</td></tr>
    <tr class="r2"><td class="nt">${esc(d.sub2)}</td></tr></table>
    <div class="box">${it.img?bimg(it.img,it.size):'<span class="ph0">도면을 불러와 주세요</span>'}</div></div></div>`).join('');
@@ -514,7 +547,7 @@ function pgRos(){
     const chunk=pgx.rows,r=pgx;let tr='';
     for(let i=0;i<ROS_N;i++){const x=chunk[i];
       tr+=`<tr>${i===0?`<td rowspan="${ROS_N}" style="font-size:11.5px">${br(fmtD(r.date).replace(' ','\n'))}</td><td rowspan="${ROS_N}" style="font-size:11px">${br(r.loc)}</td>`:''}<td>${esc(x?.org)}</td><td>${esc(x?.pos)}</td><td>${esc(x?.name)}</td><td>${esc(x?.birth)}</td><td>${esc(x?.work)}</td><td style="position:relative">${x?.sig?`<img src="${x.sig}" alt="" style="height:26px;max-width:84px;display:block;margin:0 auto">`:''}</td></tr>`}
-    h+=`<div class="page"><div class="rs"><h1>공사 참여자(기능공 포함) 실명부</h1><div class="pj">■ ${esc(S.project.replace(/1BL$/,'1블록'))}</div>
+    h+=`<div class="page"><div class="rs"><h1>공사 참여자(기능공 포함) 실명부</h1><div class="pj">■ ${esc(projName().replace(/(\d)BL$/,'$1블록'))}</div>
     <table><colgroup><col style="width:72px"><col style="width:84px"><col style="width:74px"><col style="width:68px"><col style="width:66px"><col style="width:76px"><col><col style="width:90px"></colgroup>
     <tr><th>작업일</th><th>작업위치</th><th>소속</th><th>직위</th><th>성명</th><th>생년월일<br>(성별)</th><th>공사한내용</th><th>서명</th></tr>${tr}</table></div></div>`;
   }
@@ -579,7 +612,8 @@ const isCustom=k=>!!S.ckCustom?.[k];
 function formChk(){
   syncChk(D(),null);const c=D().chk,def=CK[c.type]||CK.deck,s4=!!def.sign4;
   const nm=(k,label,list)=>`<label class="f"><span>${label}</span><input data-k="${k}.name" value="${esc(getP(D(),k).name)}" list="${list}"></label>`;
-  const opts=Object.entries(CK).map(([k,v])=>`<option value="${k}"${k===c.type?' selected':''}>${isCustom(k)?'등록 · ':''}${esc(v.name)} (${v.pages.flat().reduce((n,g)=>n+g.it.length,0)}항목)</option>`).join('');
+  const tl=ckTypes(catOf(D().req.no||D().led));if(!tl.some(([k])=>k===c.type)&&CK[c.type])tl.unshift([c.type,CK[c.type]]);
+  const opts=tl.map(([k,v])=>`<option value="${k}"${k===c.type?' selected':''}>${isCustom(k)?'등록 · ':''}${esc(v.name)} (${v.pages.flat().reduce((n,g)=>n+g.it.length,0)}항목)</option>`).join('');
   return `<h2>체크리스트 ${incBox('chk')}</h2>${DL}
   <label class="f"><span>체크리스트 종류</span><select data-k="chk.type">${opts}</select></label>
   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" data-ck="edit">${isCustom(c.type)?'이 체크리스트 수정':'복사해서 수정'}</button><button class="btn s" data-ck="new">새로 만들기</button>${isCustom(c.type)?'<button class="btn s" data-ck="del">이 체크리스트 삭제</button>':''}</div>
@@ -599,7 +633,7 @@ function formChk(){
 function formDwg(){
   const d=D().dwg;
   return `<h2>시공 위치 도면 ${incBox('dwg')}</h2>
-  <label class="f"><span>공사명 (모든 시트 공통)</span><input data-proj value="${esc(S.project)}"></label>
+  <label class="f"><span>공사명 (모든 시트 공통)</span><input data-proj value="${esc(projName())}"></label>
   ${inp('dwg.work','공종')}${inp('dwg.sub1','세부공종 1행')}${inp('dwg.sub2','세부공종 2행')}
   <h3>도면 (1장 = 1쪽)</h3>
   <p class="hint">불러온 도면은 ‘편집’에서 영역 자르기, 펜, 도형, 구름표시, 글자를 넣을 수 있습니다.</p>
@@ -673,11 +707,11 @@ $('#catSel').addEventListener('change',async e=>{const v=e.target.value;
     m.classList.add('on');$('#cfN').onclick=()=>m.classList.remove('on');
     $('#cfY').onclick=()=>{const nm=$('#cNm').value.trim(),cd=($('#cCd').value.trim()||nm.slice(0,2)).replace(/[-\s]/g,'');if(!nm||!cd){toast('공종 이름을 입력하세요');return}
       if(cats().some(c=>c.code===cd)){toast('이미 있는 약칭입니다');return}m.classList.remove('on');cats().push({code:cd,name:nm,items:$('#cIt').value.trim()});S.cat=cd;save();fillLedSel();toast(`‘${nm}’ 공종을 추가했습니다. ‘+ 새 번호’로 첫 요청서를 만드세요`)};return}
-  S.cat=v;kvPut('state',S);fillLedSel();
+  S.cat=v;kvPut('state',S);fillLedSel();render();
   const rows=S.ledger.filter(r=>catOf(r[0])===v);if(!rows.length)toast('이 공종은 아직 번호가 없습니다. ‘+ 새 번호’로 만드세요');
 });
 $('#ledSel').addEventListener('change',e=>{if(e.target.value)applyLedger(e.target.value)});
-const newRequest=async()=>{const no=nextNo();const c=cats().find(x=>x.code===curCat())||cats()[0];S.ledger.push([no,today(),c.name,'','',c.items||'','']);await switchDoc(no,true);save();toast(`${no} 새 검측요청서를 만들었습니다`)};
+const newRequest=async()=>{const no=nextNo();const c=cats().find(x=>x.code===curCat())||cats()[0];S.ledger.push([no,today(),c.prof?.loc||c.name,'','',c.items||'','']);await switchDoc(no,true);save();toast(`${no} 새 검측요청서를 만들었습니다`)};
 $('#newNo').addEventListener('click',newRequest);
 const form=$('#form');
 form.addEventListener('input',e=>{
@@ -688,7 +722,7 @@ form.addEventListener('input',e=>{
     if(/\.name$/.test(t.dataset.k)){const base=t.dataset.k.slice(0,-5);autoSig(getP(d,base),form.querySelector(`[data-sig="${base}"]`),'✍ 서명하기')}
     if(t.dataset.k==='req.no'||t.dataset.k==='req.part'||t.dataset.k==='req.items'||t.dataset.k==='req.loc'){const r=ledRow(d.led);if(r&&d.led===d.req.no){if(t.dataset.k==='req.items')r[5]=v;if(t.dataset.k==='req.loc')r[2]=v}}
     if(t.dataset.k==='chk.type'){d.chk.marks={};d.chk.acts={};seedMarks();render();save();return}}
-  else if(t.dataset.proj!==undefined)S.project=t.value;
+  else if(t.dataset.proj!==undefined){const co=catObj(d.req.no||d.led);if(co?.prof)co.prof.project=t.value;else S.project=t.value}
   else if(t.dataset.act)d.chk.acts[t.dataset.act]=t.value;
   else if(t.dataset.rpb){const[i,f]=t.dataset.rpb.split('.');d.ros.rows[i][f]=t.value}
   else if(t.dataset.rk){const[i,f]=t.dataset.rk.split('.');d.ros.rows[i][f]=t.value;if(f==='name')autoSig(d.ros.rows[i],form.querySelector(`[data-rsig="${i}"]`),'서명')}
@@ -714,7 +748,7 @@ form.addEventListener('click',async e=>{
   if(b.dataset.ldel){const i=+b.dataset.ldel,r=S.ledger[i];if(!r)return;if(!await ask(`${r[0]||(i+1)+'번'} 행을 대장에서 지울까요?`,'이미 작성한 검측요청서 내용은 지워지지 않습니다.'))return;S.ledger.splice(i,1);lSel=-1;save();render();return}
   if(b.dataset.lopen){const r=S.ledger[+b.dataset.lopen];if(r&&r[0]){tab='req';applyLedger(r[0])}return}
   if(b.dataset.lg){const L=S.ledger,act=b.dataset.lg;
-    if(act==='add'){const no=nextNo();const c=cats().find(x=>x.code===curCat())||cats()[0];L.push([no,today(),c.name,'','',c.items||'','']);lSel=L.length-1;save();render();setTimeout(()=>{const el=form.querySelector(`[data-lk="${lSel}.3"]`);el?.focus()},50);return}
+    if(act==='add'){const no=nextNo();const c=cats().find(x=>x.code===curCat())||cats()[0];L.push([no,today(),c.prof?.loc||c.name,'','',c.items||'','']);lSel=L.length-1;save();render();setTimeout(()=>{const el=form.querySelector(`[data-lk="${lSel}.3"]`);el?.focus()},50);return}
     if(act==='open'){const r=L[lSel];if(!r){toast('왼쪽 행 번호를 눌러 행을 먼저 고르세요');return}tab='req';applyLedger(r[0]);return}
     if(act==='del'){const r=L[lSel];if(!r){toast('왼쪽 행 번호를 눌러 행을 먼저 고르세요');return}if(!await ask(`${r[0]} 행을 대장에서 지울까요?`,'이미 작성한 검측요청서 내용은 지워지지 않습니다.'))return;L.splice(lSel,1);lSel=-1;save();render();return}
     if(act==='fill'){const[fi,ff]=lLast;if(fi==null){toast('채울 값이 있는 칸을 먼저 누르세요');return}const v=L[fi]?.[ff];if(!v){toast('선택한 칸이 비어 있습니다');return}let n=0;const cc=curCat();for(let k=fi+1;k<L.length;k++)if(catOf(L[k][0])===cc&&!L[k][ff]){L[k][ff]=v;n++}save();render();toast(`${n}칸을 채웠습니다`);return}
@@ -809,11 +843,12 @@ async function importLedger(file){
     for(const sh of [...sheets.filter(x=>x.name.includes('대장')),...sheets.filter(x=>!x.name.includes('대장'))]){const g=await sh.load();
       for(const r of Object.keys(g).filter(k=>/^\d+$/.test(k)).map(Number).sort((a,b)=>a-b)){const row=g[r];const hc=Object.entries(row).find(([c,v])=>norm(v)==='문서번호');if(!hc)continue;
         const find=t=>{const e=Object.entries(row).find(([c,v])=>t(norm(v)));return e?+e[0]:null};
-        const col={no:+hc[0],date:find(v=>v.includes('요청일')),loc:find(v=>v.startsWith('위치')),p1:find(v=>v.startsWith('검측부위')),items:find(v=>v==='검측사항'),pour:find(v=>v.startsWith('타설'))};
+        const col={no:+hc[0],date:find(v=>v.includes('요청일'))??find(v=>v.startsWith('검측일')),loc:find(v=>v.startsWith('위치')),p1:find(v=>v.startsWith('검측부위')),items:find(v=>v==='검측사항'),pour:find(v=>v.startsWith('타설'))};
+        col.p2=col.p1!=null&&norm(row[col.p1+1]).startsWith('검측부위')?col.p1+1:null;
         const out=[];for(let rr=r+1;rr<r+2000;rr++){const x=g[rr];if(!x)continue;const no=String(x[col.no]||'').trim();if(!no||!/-/.test(no))continue;
           const dt=v=>{v=String(v??'').trim();if(!v)return'';if(/^\d{5}(\.\d+)?$/.test(v)){const d=new Date(Date.UTC(1899,11,30)+Math.floor(+v)*864e5);return d.toISOString().slice(0,10)}const m=v.replace(/\s/g,'').match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);return m?`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:v};
-          if(col.p1!=null&&!String(x[col.p1]||'').trim()&&!String(x[col.p1+1]||'').trim())continue;
-          out.push([no,dt(x[col.date]),col.loc!=null?String(x[col.loc]||''):'',col.p1!=null?String(x[col.p1]||''):'',col.p1!=null?String(x[col.p1+1]||''):'',col.items!=null?String(x[col.items]||''):'',dt(x[col.pour])])}
+          if(col.p1!=null&&!String(x[col.p1]||'').trim()&&!(col.p2!=null&&String(x[col.p2]||'').trim()))continue;
+          out.push([no,dt(x[col.date]),col.loc!=null?String(x[col.loc]||''):'',col.p1!=null?String(x[col.p1]||''):'',col.p2!=null?String(x[col.p2]||''):'',col.items!=null?String(x[col.items]||''):'',dt(x[col.pour])])}
         if(out.length&&(!best||out.length>best.rows.length))best={name:sh.name,rows:out};break}}
     busy();if(!best){toast('‘문서번호’ 머리글이 있는 시트를 찾지 못했습니다',4500);return}
     let up=0,add=0;for(const r of best.rows){const i=S.ledger.findIndex(x=>x[0]===r[0]);if(i>=0){S.ledger[i]=r.map((v,k)=>v||S.ledger[i][k]||'');up++}else{S.ledger.push(r);add++}
@@ -1111,7 +1146,7 @@ $('#ceCancel').onclick=ceClose;
 $('#ceSave').onclick=()=>{
   const def=flatToDef({name:$('#ceName').value.trim(),title:$('#ceTitle').value.trim(),c1:$('#ceC1').value.trim(),c2:$('#ceC2').value.trim(),sign4:$('#ceS4').value==='1',wide:CE.wide},CE.rows);
   if(!def.pages.length){toast('검사항목을 한 줄 이상 입력하세요');return}
-  const key=CE.key||('u'+uid());S.ckCustom=S.ckCustom||{};S.ckCustom[key]=def;CK[key]=def;D().chk.type=key;
+  const key=CE.key||('u'+uid());if(!CE.key){const cc=catOf(D().req.no||D().led);if(Object.values(CK).some(v=>v.cat===cc))def.cat=cc}S.ckCustom=S.ckCustom||{};S.ckCustom[key]=def;CK[key]=def;D().chk.type=key;
   ceClose();save();render();toast(`‘${def.name}’ 체크리스트를 ${CE.key?'저장':'등록'}했습니다`);
 };
 
@@ -1189,7 +1224,7 @@ const editing=()=>{const a=document.activeElement;return a&&(a.matches?.('input,
 const busyUI=()=>editing()||$('#ed').classList.contains('on')||$('#ckEd').classList.contains('on')||$('#sigM').classList.contains('on');
 function later(k,fn){if(busyUI()){pend[k]=fn;setSync('다른 사람이 수정함 · 입력 마치면 반영','warn');return}delete pend[k];fn()}
 addEventListener('focusout',()=>setTimeout(()=>{if(!busyUI())Object.keys(pend).forEach(k=>{const f=pend[k];delete pend[k];f()})},400));
-function applyCommon(j){try{const o=JSON.parse(j);Object.assign(S,{project:o.project||S.project,cats:o.cats||S.cats,ledger:o.ledger||S.ledger,sigLib:o.sigLib||{},ckCustom:o.ckCustom||{}});Object.assign(CK,S.ckCustom);lastCJ=j;kvPut('state',S);render();setSync('☁ 공유 저장됨','ok')}catch(e){}}
+function applyCommon(j){try{const o=JSON.parse(j);Object.assign(S,{project:o.project||S.project,cats:o.cats||S.cats,ledger:o.ledger||S.ledger,sigLib:o.sigLib||{},ckCustom:o.ckCustom||{}});Object.assign(CK,S.ckCustom);lastCJ=j;const ch=ensureCats();kvPut('state',S);render();setSync('☁ 공유 저장됨','ok');if(ch)save()}catch(e){}}
 function applyDoc(j,key){if(key!==curKey)return;try{const o=fixNo(JSON.parse(j),key);const b=blankDoc();for(const k of Object.keys(b))if(o[k]===undefined)o[k]=b[k];S.doc=o;lastDJ=j;kvPut('state',S);kvPut('doc:'+key,o);render();setSync('☁ 공유 저장됨','ok')}catch(e){}}
 function openDoc(key){
   docUnsub?.();docReady=false;curKey=key;lastDJ='';setSync('요청서 불러오는 중…');
@@ -1614,7 +1649,7 @@ async function makePdf(){
   const st=await kvGet('state');
   if(st&&st.doc){S=Object.assign(S,st);Object.assign(CK,S.ckCustom||{});const b=blankDoc();for(const k of Object.keys(b))if(S.doc[k]===undefined)S.doc[k]=b[k]}
   else{seedMarks();fillFromLedger('GH62-1-A-철콘-085');S.__fresh=1;kvPut('state',S)}
-  render();initSync();readShared();
+  ensureCats();render();initSync();readShared();
 })();
 }
 </script>
