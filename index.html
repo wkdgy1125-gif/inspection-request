@@ -193,7 +193,7 @@ main.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 #busy{background:#1c1b19}
 @media(max-width:600px){.bar h1{font-size:16px}.row2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-.grid .lact{position:sticky;right:0;z-index:2;background:light-dark(#fff,#1f1d1b);white-space:nowrap;text-align:center;box-shadow:-2px 0 4px rgba(0,0,0,.08)}.grid thead th.lact{top:0;z-index:4;background:light-dark(#efece7,#2a2724)}.grid td.lact .gsig{display:inline-flex;width:auto;margin:0 2px;padding:0 10px;border-radius:4px}.rpgs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.rpg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:4px 4px 4px 10px;font-size:13px}.rpg button{border:0;background:#c00;color:#fff;border-radius:4px;padding:4px 8px;cursor:pointer;font:inherit}.grid tr.pbr td{background:light-dark(#fbeaea,#3a2020);padding:6px 8px;text-align:left;font-size:13px}.grid tr.pbr input{width:auto;display:inline-block;min-width:120px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#1f1d1b);color:inherit}.lsort{width:auto;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:inherit;color:inherit;font:inherit;font-size:13px}.gdel{color:#e66!important}.gdel:hover{background:#c00!important;color:#fff!important}
+.grid .lact{position:sticky;right:0;z-index:2;background:light-dark(#fff,#1f1d1b);white-space:nowrap;text-align:center;box-shadow:-2px 0 4px rgba(0,0,0,.08)}.grid thead th.lact{top:0;z-index:4;background:light-dark(#efece7,#2a2724)}.grid td.lact .gsig{display:inline-flex;width:auto;margin:0 2px;padding:0 10px;border-radius:4px}.rpgs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.rpg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:4px 4px 4px 10px;font-size:13px}.rpg button{border:0;background:#c00;color:#fff;border-radius:4px;padding:4px 8px;cursor:pointer;font:inherit}.grid tr.pbr td{background:light-dark(#fbeaea,#3a2020);padding:6px 8px;text-align:left;font-size:13px}.grid tr.pbr input{width:auto;display:inline-block;min-width:120px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#1f1d1b);color:inherit}.lfmt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 8px}.lfmt label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}.lfmt input{width:300px;max-width:70vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:inherit;color:inherit;font:inherit}.lsort{width:auto;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:inherit;color:inherit;font:inherit;font-size:13px}.gdel{color:#e66!important}.gdel:hover{background:#c00!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -219,7 +219,7 @@ main.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 
 <div class="modal" id="menuM"><div class="mbox">
   <h3>파일</h3>
-  <p class="hint" style="margin:0">버전 2026-12-30 12:48</p>
+  <p class="hint" style="margin:0">버전 2026-12-30 12:49</p>
   <p class="hint">작성 내용은 이 기기 브라우저에 자동 저장됩니다. 다른 기기로 옮기거나 백업하려면 작업파일(.json)로 저장하세요.</p>
   <button class="btn" id="mSave">작업파일 저장 (.json)</button>
   <div class="drop" style="min-height:48px;padding:8px;font-weight:500"><span>작업파일 불러오기 (.json)</span><input type="file" id="mLoad" accept=".json,application/json" aria-label="작업파일 불러오기"></div>
@@ -401,7 +401,8 @@ function ensureCats(){const c=cats();let ch=false;
   if(typeof LEDGER_MECH!=='undefined'&&!S.ledger.some(r=>catOf(r[0])==='설비')){S.ledger.push(...LEDGER_MECH.map(r=>r.slice()));ch=true}
   return ch}
 const cats=()=>(S.cats&&S.cats.length)?S.cats:(S.cats=DEFCATS.map(c=>({...c})));
-const catOf=no=>{no=String(no||'');for(const c of (S.cats||DEFCATS))if(c.re&&new RegExp(c.re).test(no))return c.code;const p=no.split('-');return p.length>=2?p[p.length-2]:''};
+const fmtPre=f=>String(f||'').split('#')[0];
+const catOf=no=>{no=String(no||'');const cs=S.cats||DEFCATS;for(const c of cs)if(c.fmt&&fmtPre(c.fmt).length>3&&no.startsWith(fmtPre(c.fmt)))return c.code;for(const c of cs)if(c.re&&new RegExp(c.re).test(no))return c.code;const p=no.split('-');return p.length>=2?p[p.length-2]:''};
 const catObj=no=>cats().find(c=>c.code===catOf(no));
 const projName=()=>catObj(D().req.no||D().led)?.prof?.project||S.project;
 const curCat=()=>{const c=cats();if(!S.cat||!c.some(x=>x.code===S.cat))S.cat=catOf(D().led||D().req.no)||c[0].code;return S.cat};
@@ -453,12 +454,14 @@ async function switchDoc(no,fresh){
   kvPut('state',S);render();if(DBX)openDoc(key);
 }
 function applyLedger(no){switchDoc(no).then(()=>toast(`${no} 검측요청서를 열었습니다`))}
-function nextNo(){
-  const cc=curCat();const rows=S.ledger.filter(r=>catOf(r[0])===cc&&/\d+$/.test(r[0]));
-  if(rows.length){const last=rows.reduce((a,r)=>+(r[0].match(/(\d+)$/)[1])>=+(a[0].match(/(\d+)$/)[1])?r:a);const m=last[0].match(/^(.*?)(\d+)$/);return m[1]+String(+m[2]+1).padStart(m[2].length,'0')}
-  const tmpl=(S.ledger[0]?.[0]||'GH62-1-A-철콘-000').split('-');tmpl[tmpl.length-2]=cc;tmpl[tmpl.length-1]='';
-  return tmpl.join('-')+'001';
-}
+/* 문서번호 형식: 공종마다 'GH62-검측-기계(설비)-2BL###'처럼 직접 정할 수 있음 (# 자리에 번호) */
+const catMax=cc=>S.ledger.filter(r=>catOf(r[0])===cc).reduce((a,r)=>{const m=String(r[0]).match(/(\d+)$/);return m?Math.max(a,+m[1]):a},0);
+const fmtNo=(f,n)=>{const m=f.match(/#+/);return m?f.replace(/#+/,String(n).padStart(m[0].length,'0')):f+String(n).padStart(3,'0')};
+function autoFmt(cc){const rows=S.ledger.filter(r=>catOf(r[0])===cc&&/\d+$/.test(r[0]));
+  if(rows.length){const last=rows.reduce((a,r)=>+(r[0].match(/(\d+)$/)[1])>=+(a[0].match(/(\d+)$/)[1])?r:a);const m=last[0].match(/^(.*?)(\d+)$/);return m[1]+'#'.repeat(m[2].length)}
+  const tmpl=(S.ledger[0]?.[0]||'GH62-1-A-철콘-000').split('-');tmpl[tmpl.length-2]=cc;tmpl[tmpl.length-1]='###';return tmpl.join('-')}
+function nextNo(){const cc=curCat(),c=cats().find(x=>x.code===cc);return fmtNo(c?.fmt||autoFmt(cc),catMax(cc)+1)}
+
 
 
 /* ---------- 페이지 HTML ---------- */
@@ -691,6 +694,7 @@ function formLed(){
   const cc=curCat(),c=cats().find(x=>x.code===cc);const rows=S.ledger.map((r,i)=>[r,i]).filter(([r])=>catOf(r[0])===cc);
   return `<h2 style="justify-content:flex-start;flex-wrap:wrap">검측대장 · <select class="catsel" data-ledcat aria-label="공종 선택" style="width:auto;min-height:40px;font-weight:700;border-color:var(--acc)">${cats().map(x=>`<option value="${esc(x.code)}"${x.code===cc?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="__add">+ 공종 추가…</option></select> <span class="hint" style="font-weight:400">${rows.length}건</span></h2>
   <p class="hint">엑셀처럼 칸을 눌러 바로 고치세요. Enter·↑↓로 이동, 엑셀에서 여러 칸을 복사해 붙여넣을 수 있습니다. 위쪽 공종을 바꾸면 그 공종의 대장이 나옵니다. 고친 내용은 팀 전체에 공유됩니다.</p>
+  <div class="lfmt"><label>문서번호 형식 <input data-lfmt value="${esc(c?.fmt||autoFmt(cc))}" placeholder="예: GH62-검측-기계(설비)-2BL###"></label><span class="hint">‘행 추가’·‘+ 새 번호’ 때 이 형식으로 번호가 만들어집니다. # 자리에 번호가 들어가요 (###이면 001, 002…).${c?.fmt?' <button class="btn s" data-lfmtx>자동으로 되돌리기</button>':''}</span></div>
   <div class="gtool"><button class="btn s" data-lg="add" title="선택한 행 바로 아래에 새 번호 행을 넣습니다 (선택이 없으면 맨 아래)">+ 행 추가 (선택 행 아래)</button><button class="btn s" data-lg="open">선택 행 요청서 열기</button><button class="btn s" data-lg="del">선택 행 삭제</button><button class="btn s" data-lg="fill">↓ 아래 빈칸 채우기</button><button class="btn s" data-lg="csv">엑셀로 내보내기 (.csv)</button><select class="lsort" data-lsort title="이 공종의 행 순서를 바꿉니다"><option value="">↕ 정렬…</option><option value="no">문서번호 오름차순</option><option value="no-">문서번호 내림차순</option><option value="date">검측요청일 빠른 순</option><option value="date-">검측요청일 늦은 순</option></select></div>
   ${drop('led','엑셀 검측대장 불러오기 (.xlsx / .xlsm)','.xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12',false,'‘문서번호’ 머리글이 있는 시트를 읽어, 같은 번호는 고치고 새 번호는 추가합니다')}
   <button class="btn" data-tpl="ledger">⬇ 검측대장 엑셀 양식 받기</button>
@@ -709,10 +713,10 @@ const refreshTabs=()=>$$('#tabs button').forEach(b=>{const k=b.dataset.tab,n=b.q
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render();window.scrollTo({top:0})});
 $('#catSel').addEventListener('change',async e=>{const v=e.target.value;
   if(v==='__add'){fillLedSel();const m=$('#cfM');$('#cfT').textContent='공종(대분류) 추가';
-    $('#cfP').innerHTML='<label class="f"><span>공종 이름</span><input id="cNm" placeholder="예: 철골, 조적, 방수"></label><label class="f" style="margin-top:8px"><span>문서번호에 들어갈 약칭</span><input id="cCd" placeholder="예: 철골 → GH62-1-A-철골-001"></label><label class="f" style="margin-top:8px"><span>기본 검측사항 (선택)</span><input id="cIt" placeholder="예: 철골 세우기, 볼트 체결"></label>';
+    $('#cfP').innerHTML='<label class="f"><span>공종 이름</span><input id="cNm" placeholder="예: 철골, 조적, 방수"></label><label class="f" style="margin-top:8px"><span>문서번호에 들어갈 약칭</span><input id="cCd" placeholder="예: 철골 → GH62-1-A-철골-001"></label><label class="f" style="margin-top:8px"><span>문서번호 형식 (선택, # 자리에 번호)</span><input id="cFmt" placeholder="예: GH62-검측-기계(설비)-2BL###"></label><label class="f" style="margin-top:8px"><span>기본 검측사항 (선택)</span><input id="cIt" placeholder="예: 철골 세우기, 볼트 체결"></label>';
     m.classList.add('on');$('#cfN').onclick=()=>m.classList.remove('on');
     $('#cfY').onclick=()=>{const nm=$('#cNm').value.trim(),cd=($('#cCd').value.trim()||nm.slice(0,2)).replace(/[-\s]/g,'');if(!nm||!cd){toast('공종 이름을 입력하세요');return}
-      if(cats().some(c=>c.code===cd)){toast('이미 있는 약칭입니다');return}m.classList.remove('on');cats().push({code:cd,name:nm,items:$('#cIt').value.trim()});S.cat=cd;save();fillLedSel();toast(`‘${nm}’ 공종을 추가했습니다. ‘+ 새 번호’로 첫 요청서를 만드세요`)};return}
+      if(cats().some(c=>c.code===cd)){toast('이미 있는 약칭입니다');return}m.classList.remove('on');{const f=$('#cFmt').value.trim();cats().push({code:cd,name:nm,items:$('#cIt').value.trim(),...(f?{fmt:/#/.test(f)?f:f+'###'}:{})})};S.cat=cd;save();fillLedSel();toast(`‘${nm}’ 공종을 추가했습니다. ‘+ 새 번호’로 첫 요청서를 만드세요`)};return}
   S.cat=v;kvPut('state',S);fillLedSel();render();
   const rows=S.ledger.filter(r=>catOf(r[0])===v);if(!rows.length)toast('이 공종은 아직 번호가 없습니다. ‘+ 새 번호’로 만드세요');
 });
@@ -734,6 +738,10 @@ form.addEventListener('input',e=>{
   else if(t.dataset.rpb){const[i,f]=t.dataset.rpb.split('.');d.ros.rows[i][f]=t.value}
   else if(t.dataset.rk){const[i,f]=t.dataset.rk.split('.');d.ros.rows[i][f]=t.value;if(f==='name')autoSig(d.ros.rows[i],form.querySelector(`[data-rsig="${i}"]`),'서명')}
   else if(t.dataset.sz){const[k,i]=t.dataset.sz.split('.');const it=k==='dw'?d.dwg.list[i]:d.pho[i];it.size=+t.value;const l=form.querySelector(`[data-szl="${k}.${i}"]`);if(l)l.textContent=t.value+'%'}
+  else if(t.dataset.lfmt!==undefined){const c=cats().find(x=>x.code===curCat());if(!c)return;let v=t.value.trim();if(v&&!/#/.test(v))v+='###';
+    if(v===autoFmt(c.code)&&!c.fmt)return;const cnt=()=>cats().map(x=>S.ledger.filter(r=>catOf(r[0])===x.code).length).join(',');const before=cnt();const old=c.fmt;c.fmt=v||undefined;
+    if(cnt()!==before){c.fmt=old;toast('이 형식은 다른 공종 번호와 겹쳐서 쓸 수 없습니다');render();return}
+    save();render();toast(`문서번호 형식을 바꿨습니다 · 다음 번호: ${nextNo()}`,3500);return}
   else if(t.dataset.lsort!==undefined){const k=t.value;if(!k)return;const cc=curCat(),L=S.ledger,idx=[],rows=[];L.forEach((r,i)=>{if(catOf(r[0])===cc){idx.push(i);rows.push(r)}});
     const num=r=>{const m=String(r[0]).match(/(\d+)$/);return m?+m[1]:Infinity},desc=k.endsWith('-'),f=k.replace('-','');
     rows.sort((a,b)=>{let x,y;if(f==='no'){x=num(a);y=num(b);if(x===y){x=a[0];y=b[0]}}else{x=a[1]||(desc?'':'9999');y=b[1]||(desc?'':'9999');if(x===y){x=num(a);y=num(b)}}return (x<y?-1:x>y?1:0)*(desc?-1:1)});
@@ -758,9 +766,10 @@ form.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const d=D();
   if(b.dataset.ldel){const i=+b.dataset.ldel,r=S.ledger[i];if(!r)return;if(!await ask(`${r[0]||(i+1)+'번'} 행을 대장에서 지울까요?`,'이미 작성한 검측요청서 내용은 지워지지 않습니다.'))return;S.ledger.splice(i,1);lSel=-1;save();render();return}
   if(b.dataset.lopen){const r=S.ledger[+b.dataset.lopen];if(r&&r[0]){tab='req';applyLedger(r[0])}return}
+  if(b.dataset.lfmtx!==undefined){const c=cats().find(x=>x.code===curCat());if(c){delete c.fmt;save();render();toast('번호 형식을 대장 마지막 번호 기준으로 되돌렸습니다')}return}
   if(b.dataset.lg){const L=S.ledger,act=b.dataset.lg;
     if(act==='add'){const cc=curCat(),c=cats().find(x=>x.code===cc)||cats()[0],sel=L[lSel]&&catOf(L[lSel][0])===cc?L[lSel]:null;
-      let no=nextNo();if(sel){const m=String(sel[0]).match(/^(.*?)(\d+)$/);if(m){const cand=m[1]+String(+m[2]+1).padStart(m[2].length,'0');if(!L.some(r=>r[0]===cand))no=cand}}
+      let no=nextNo();if(sel){const m=String(sel[0]).match(/(\d+)$/);if(m){const cand=fmtNo(c.fmt||autoFmt(cc),+m[1]+1);if(!L.some(r=>r[0]===cand))no=cand}}
       const row=[no,today(),sel?.[2]||c.prof?.loc||c.name,'','',sel?.[5]||c.items||'',''];
       if(sel){L.splice(lSel+1,0,row);lSel=lSel+1}else{L.push(row);lSel=L.length-1}save();render();setTimeout(()=>{const el=form.querySelector(`[data-lk="${lSel}.3"]`);el?.focus()},50);return}
     if(act==='open'){const r=L[lSel];if(!r){toast('왼쪽 행 번호를 눌러 행을 먼저 고르세요');return}tab='req';applyLedger(r[0]);return}
