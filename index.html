@@ -193,7 +193,7 @@ main.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 #busy{background:#1c1b19}
 @media(max-width:600px){.bar h1{font-size:16px}.row2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-.grid .lact{position:sticky;right:0;z-index:2;background:light-dark(#fff,#1f1d1b);white-space:nowrap;text-align:center;box-shadow:-2px 0 4px rgba(0,0,0,.08)}.grid thead th.lact{top:0;z-index:4;background:light-dark(#efece7,#2a2724)}.grid td.lact .gsig{display:inline-flex;width:auto;margin:0 2px;padding:0 10px;border-radius:4px}.rpgs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.rpg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:4px 4px 4px 10px;font-size:13px}.rpg button{border:0;background:#c00;color:#fff;border-radius:4px;padding:4px 8px;cursor:pointer;font:inherit}.grid tr.pbr td{background:light-dark(#fbeaea,#3a2020);padding:6px 8px;text-align:left;font-size:13px}.grid tr.pbr input{width:auto;display:inline-block;min-width:120px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#1f1d1b);color:inherit}.gdel{color:#e66!important}.gdel:hover{background:#c00!important;color:#fff!important}
+.grid .lact{position:sticky;right:0;z-index:2;background:light-dark(#fff,#1f1d1b);white-space:nowrap;text-align:center;box-shadow:-2px 0 4px rgba(0,0,0,.08)}.grid thead th.lact{top:0;z-index:4;background:light-dark(#efece7,#2a2724)}.grid td.lact .gsig{display:inline-flex;width:auto;margin:0 2px;padding:0 10px;border-radius:4px}.rpgs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.rpg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:4px 4px 4px 10px;font-size:13px}.rpg button{border:0;background:#c00;color:#fff;border-radius:4px;padding:4px 8px;cursor:pointer;font:inherit}.grid tr.pbr td{background:light-dark(#fbeaea,#3a2020);padding:6px 8px;text-align:left;font-size:13px}.grid tr.pbr input{width:auto;display:inline-block;min-width:120px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#1f1d1b);color:inherit}.lsort{width:auto;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:inherit;color:inherit;font:inherit;font-size:13px}.gdel{color:#e66!important}.gdel:hover{background:#c00!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -219,7 +219,7 @@ main.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 
 <div class="modal" id="menuM"><div class="mbox">
   <h3>파일</h3>
-  <p class="hint" style="margin:0">버전 2026-12-15 12:25</p>
+  <p class="hint" style="margin:0">버전 2026-12-30 12:48</p>
   <p class="hint">작성 내용은 이 기기 브라우저에 자동 저장됩니다. 다른 기기로 옮기거나 백업하려면 작업파일(.json)로 저장하세요.</p>
   <button class="btn" id="mSave">작업파일 저장 (.json)</button>
   <div class="drop" style="min-height:48px;padding:8px;font-weight:500"><span>작업파일 불러오기 (.json)</span><input type="file" id="mLoad" accept=".json,application/json" aria-label="작업파일 불러오기"></div>
@@ -433,7 +433,13 @@ function applyProf(d,no){const p=catObj(no)?.prof;if(!p)return;const q=d.req,c=d
   c.work=p.loc||c.work}
 const keyOf=no=>(encodeURIComponent(String(no||'draft')).replace(/%/g,'~').replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,180))||'draft';
 /* 요청서 번호는 항상 검측대장 문서번호를 따름 (저장된 옛 번호가 남아 있어도 바로잡음) */
-function fixNo(o,key){const r=S.ledger.find(x=>keyOf(x[0])===key);if(r&&o&&o.req){o.led=r[0];o.req.no=r[0]}return o}
+function fixNo(o,key){const r=S.ledger.find(x=>keyOf(x[0])===key);if(!r||!o||!o.req)return o;o.led=r[0];o.req.no=r[0];
+  /* 검측대장 내용을 요청서 갑지·체크리스트에 반영 (대장이 기준) */
+  const q=o.req,oldReq={...q},part=(String(r[3]||'')+' '+String(r[4]||'')).trim();
+  if(r[1]){q.reqDate=r[1];if(!q.date)q.date=r[1]}if(r[2])q.loc=r[2];if(part)q.part=part;if(r[5]){q.items=r[5];if(o.dwg)o.dwg.sub1=r[5]}
+  if(o.chk)syncChk(o,oldReq);
+  if(part&&o.pho)o.pho.forEach(p=>{if(!p.loc||p.loc==='현장 내'||p.loc===oldReq.part)p.loc=part});
+  return o}
 /* 대장에서 번호를 고치면 그 번호에 작성해 둔 요청서도 새 번호로 옮김 */
 async function moveDoc(oldNo,newNo){const a=keyOf(oldNo),b=keyOf(newNo);if(!oldNo||!newNo||a===b)return;
   try{const c=await kvGet('doc:'+a);if(c&&!(await kvGet('doc:'+b))){c.led=newNo;c.req.no=newNo;await kvPut('doc:'+b,c)}}catch(e){}
@@ -685,7 +691,7 @@ function formLed(){
   const cc=curCat(),c=cats().find(x=>x.code===cc);const rows=S.ledger.map((r,i)=>[r,i]).filter(([r])=>catOf(r[0])===cc);
   return `<h2 style="justify-content:flex-start;flex-wrap:wrap">검측대장 · <select class="catsel" data-ledcat aria-label="공종 선택" style="width:auto;min-height:40px;font-weight:700;border-color:var(--acc)">${cats().map(x=>`<option value="${esc(x.code)}"${x.code===cc?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="__add">+ 공종 추가…</option></select> <span class="hint" style="font-weight:400">${rows.length}건</span></h2>
   <p class="hint">엑셀처럼 칸을 눌러 바로 고치세요. Enter·↑↓로 이동, 엑셀에서 여러 칸을 복사해 붙여넣을 수 있습니다. 위쪽 공종을 바꾸면 그 공종의 대장이 나옵니다. 고친 내용은 팀 전체에 공유됩니다.</p>
-  <div class="gtool"><button class="btn s" data-lg="add">+ 행 추가 (다음 번호)</button><button class="btn s" data-lg="open">선택 행 요청서 열기</button><button class="btn s" data-lg="del">선택 행 삭제</button><button class="btn s" data-lg="fill">↓ 아래 빈칸 채우기</button><button class="btn s" data-lg="csv">엑셀로 내보내기 (.csv)</button></div>
+  <div class="gtool"><button class="btn s" data-lg="add" title="선택한 행 바로 아래에 새 번호 행을 넣습니다 (선택이 없으면 맨 아래)">+ 행 추가 (선택 행 아래)</button><button class="btn s" data-lg="open">선택 행 요청서 열기</button><button class="btn s" data-lg="del">선택 행 삭제</button><button class="btn s" data-lg="fill">↓ 아래 빈칸 채우기</button><button class="btn s" data-lg="csv">엑셀로 내보내기 (.csv)</button><select class="lsort" data-lsort title="이 공종의 행 순서를 바꿉니다"><option value="">↕ 정렬…</option><option value="no">문서번호 오름차순</option><option value="no-">문서번호 내림차순</option><option value="date">검측요청일 빠른 순</option><option value="date-">검측요청일 늦은 순</option></select></div>
   ${drop('led','엑셀 검측대장 불러오기 (.xlsx / .xlsm)','.xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12',false,'‘문서번호’ 머리글이 있는 시트를 읽어, 같은 번호는 고치고 새 번호는 추가합니다')}
   <button class="btn" data-tpl="ledger">⬇ 검측대장 엑셀 양식 받기</button>
   <div class="gwrap" style="max-height:72vh"><table class="grid" style="min-width:1100px"><colgroup><col style="width:44px">${LCOL.map(c=>`<col style="width:${c[2]}px">`).join('')}<col style="width:104px"></colgroup>
@@ -720,13 +726,18 @@ form.addEventListener('input',e=>{
     if(/^req\.(loc|part|items)$/.test(t.dataset.k))syncChk(d,oldReq);
     if(t.dataset.k==='req.part')d.pho.forEach(p=>{if(!p.loc||p.loc==='현장 내'||p.loc===oldPart)p.loc=v});   /* 사진대지 위치 = 검측부위 */
     if(/\.name$/.test(t.dataset.k)){const base=t.dataset.k.slice(0,-5);autoSig(getP(d,base),form.querySelector(`[data-sig="${base}"]`),'✍ 서명하기')}
-    if(t.dataset.k==='req.no'||t.dataset.k==='req.part'||t.dataset.k==='req.items'||t.dataset.k==='req.loc'){const r=ledRow(d.led);if(r&&d.led===d.req.no){if(t.dataset.k==='req.items')r[5]=v;if(t.dataset.k==='req.loc')r[2]=v}}
+    if(t.dataset.k==='req.reqDate'){const r=ledRow(d.led);if(r&&d.led===d.req.no)r[1]=v}
+    if(t.dataset.k==='req.no'||t.dataset.k==='req.part'||t.dataset.k==='req.items'||t.dataset.k==='req.loc'){const r=ledRow(d.led);if(r&&d.led===d.req.no){if(t.dataset.k==='req.items')r[5]=v;if(t.dataset.k==='req.loc')r[2]=v;if(t.dataset.k==='req.part'){const e=String(r[3]||'').trim();if(e&&v.startsWith(e))r[4]=v.slice(e.length).trim();else{r[3]=v;r[4]=''}}}}
     if(t.dataset.k==='chk.type'){d.chk.marks={};d.chk.acts={};seedMarks();render();save();return}}
   else if(t.dataset.proj!==undefined){const co=catObj(d.req.no||d.led);if(co?.prof)co.prof.project=t.value;else S.project=t.value}
   else if(t.dataset.act)d.chk.acts[t.dataset.act]=t.value;
   else if(t.dataset.rpb){const[i,f]=t.dataset.rpb.split('.');d.ros.rows[i][f]=t.value}
   else if(t.dataset.rk){const[i,f]=t.dataset.rk.split('.');d.ros.rows[i][f]=t.value;if(f==='name')autoSig(d.ros.rows[i],form.querySelector(`[data-rsig="${i}"]`),'서명')}
   else if(t.dataset.sz){const[k,i]=t.dataset.sz.split('.');const it=k==='dw'?d.dwg.list[i]:d.pho[i];it.size=+t.value;const l=form.querySelector(`[data-szl="${k}.${i}"]`);if(l)l.textContent=t.value+'%'}
+  else if(t.dataset.lsort!==undefined){const k=t.value;if(!k)return;const cc=curCat(),L=S.ledger,idx=[],rows=[];L.forEach((r,i)=>{if(catOf(r[0])===cc){idx.push(i);rows.push(r)}});
+    const num=r=>{const m=String(r[0]).match(/(\d+)$/);return m?+m[1]:Infinity},desc=k.endsWith('-'),f=k.replace('-','');
+    rows.sort((a,b)=>{let x,y;if(f==='no'){x=num(a);y=num(b);if(x===y){x=a[0];y=b[0]}}else{x=a[1]||(desc?'':'9999');y=b[1]||(desc?'':'9999');if(x===y){x=num(a);y=num(b)}}return (x<y?-1:x>y?1:0)*(desc?-1:1)});
+    idx.forEach((i,n)=>L[i]=rows[n]);lSel=-1;save();render();toast('정렬했습니다');return}
   else if(t.dataset.ledcat!==undefined){const cs=$('#catSel');cs.value=t.value;cs.dispatchEvent(new Event('change'));if(t.value!=='__add'){lSel=-1;render()}return}
   else if(t.dataset.lk){const[i,f]=t.dataset.lk.split('.').map(Number);const r=S.ledger[i];if(!r)return;const old=r[0];r[f]=t.value;
     if(f===0&&old===d.led){d.led=t.value;d.req.no=t.value}
@@ -748,7 +759,10 @@ form.addEventListener('click',async e=>{
   if(b.dataset.ldel){const i=+b.dataset.ldel,r=S.ledger[i];if(!r)return;if(!await ask(`${r[0]||(i+1)+'번'} 행을 대장에서 지울까요?`,'이미 작성한 검측요청서 내용은 지워지지 않습니다.'))return;S.ledger.splice(i,1);lSel=-1;save();render();return}
   if(b.dataset.lopen){const r=S.ledger[+b.dataset.lopen];if(r&&r[0]){tab='req';applyLedger(r[0])}return}
   if(b.dataset.lg){const L=S.ledger,act=b.dataset.lg;
-    if(act==='add'){const no=nextNo();const c=cats().find(x=>x.code===curCat())||cats()[0];L.push([no,today(),c.prof?.loc||c.name,'','',c.items||'','']);lSel=L.length-1;save();render();setTimeout(()=>{const el=form.querySelector(`[data-lk="${lSel}.3"]`);el?.focus()},50);return}
+    if(act==='add'){const cc=curCat(),c=cats().find(x=>x.code===cc)||cats()[0],sel=L[lSel]&&catOf(L[lSel][0])===cc?L[lSel]:null;
+      let no=nextNo();if(sel){const m=String(sel[0]).match(/^(.*?)(\d+)$/);if(m){const cand=m[1]+String(+m[2]+1).padStart(m[2].length,'0');if(!L.some(r=>r[0]===cand))no=cand}}
+      const row=[no,today(),sel?.[2]||c.prof?.loc||c.name,'','',sel?.[5]||c.items||'',''];
+      if(sel){L.splice(lSel+1,0,row);lSel=lSel+1}else{L.push(row);lSel=L.length-1}save();render();setTimeout(()=>{const el=form.querySelector(`[data-lk="${lSel}.3"]`);el?.focus()},50);return}
     if(act==='open'){const r=L[lSel];if(!r){toast('왼쪽 행 번호를 눌러 행을 먼저 고르세요');return}tab='req';applyLedger(r[0]);return}
     if(act==='del'){const r=L[lSel];if(!r){toast('왼쪽 행 번호를 눌러 행을 먼저 고르세요');return}if(!await ask(`${r[0]} 행을 대장에서 지울까요?`,'이미 작성한 검측요청서 내용은 지워지지 않습니다.'))return;L.splice(lSel,1);lSel=-1;save();render();return}
     if(act==='fill'){const[fi,ff]=lLast;if(fi==null){toast('채울 값이 있는 칸을 먼저 누르세요');return}const v=L[fi]?.[ff];if(!v){toast('선택한 칸이 비어 있습니다');return}let n=0;const cc=curCat();for(let k=fi+1;k<L.length;k++)if(catOf(L[k][0])===cc&&!L[k][ff]){L[k][ff]=v;n++}save();render();toast(`${n}칸을 채웠습니다`);return}
